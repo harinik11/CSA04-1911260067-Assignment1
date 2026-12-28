@@ -1,0 +1,15 @@
+1.103s landscape-client.service
+ 788ms dev-sdb.device
+ 784ms dev-sdd.device
+ 595ms snapd.seeded.service
+ 558ms networkd-dispatcher.service
+ 437ms netplan-configure.service
+ 433ms chrony.service
+ 419ms snapd.service
+ 385ms e2scrub_reap.service
+ 378ms dbus.service
+ 329ms rsyslog.service
+ 161ms systemd-udev-trigger.service
+ 155ms user@1000.service
+ 150ms systemd-resolved.service
+ 138ms packagekit.service
