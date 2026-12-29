@@ -31,3 +31,11 @@ C: parent --fork--> child --raise(SIGKILL)---> killed --> waitpid: signal 9
 
 P = parent pages, L = cost of loading the program. Threads cannot directly run a separate program.
 **Judgement:** processes for operator commands; posix_spawn suits a large parent that only starts programs.
+
+### Measured time for 1,000 commands
+`collect.sh` runs `task06_forkexec.c` and `task06_spawn.c` and writes the times to `timing.txt`. Zombie evidence is in `zombies.txt` (state `Z`).
+
+| Method | real | user | sys |
+|---|---|---|---|
+| fork + exec | ___ | ___ | ___ |
+| posix_spawn | ___ | ___ | ___ |

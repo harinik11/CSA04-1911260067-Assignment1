@@ -29,3 +29,21 @@ Title: Evaluate and Justify the Operating-System Design of a Smart Metro Rail Ne
 - Task 10: Benchmarked strace syscall counts, 1,000,000 getpid() vs function calls, and 1,000 fork() + waitpid() calls.
 - Task 11: Consolidated the final OS architecture plan and 5-line scalability defense.
 - Task 12: Re-evaluated and adapted the design for driverless trains and cloud-hosted mobile ticketing.
+
+## How to Run
+Needs gcc-14, strace and ps. From the top folder:
+
+```bash
+bash collect.sh          # compiles everything and saves the outputs
+```
+
+To run one program:
+
+```bash
+cd Task05 && gcc-14 -std=c11 -Wall -Wextra task05.c -o task05 && ./task05
+cd Task06 && gcc-14 -std=c11 -Wall -Wextra task06.c -o task06 && ./task06
+cd Task09 && gcc-14 -std=c11 -Wall -Wextra task09.c -o task09 && ./task09
+cd Task10 && gcc-14 -std=c11 -Wall -Wextra bench_getpid.c -o bench_getpid && time ./bench_getpid
+```
+
+Each command line starts from the top folder.

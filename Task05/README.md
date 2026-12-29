@@ -41,3 +41,8 @@ Calls = ceil(n / b) + 1. strace may show additional read() calls made while the 
 | Extra space | O(b) | O(B) library buffer + O(line buffer) |
 
 Library buffering helps when the program's own buffer is small, at the cost of one extra copy.
+
+### Comparing strace with the program's count
+The program counts only the read() calls inside `count_file()`. `strace` traces the whole process, so it also shows the read() the dynamic loader makes while loading the C library. The total in `strace -c` is therefore higher than the program's count (normally by 1). In `strace -e trace=read,write,openat`, the program's own calls are the ones that follow the `openat` of `events.log` for reading.
+
+Evidence: `output.txt`, `strace_count.txt`, `strace_trace.txt`, `strace_buf8.txt`, `strace_buf4096.txt`, `strace_stdio.txt`.
